@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer catégorie{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 640px;">
+    <h1 class="h4 mb-3">Supprimer la catégorie</h1>
+    <div class="alert alert-warning">
+        Confirmer la suppression de <strong>{{ object.name }}</strong> ?
+        <div class="small text-muted mt-1">Les produits existants garderont la catégorie vide (car le lien est en SET_NULL).</div>
+    </div>
+    <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger" style="width: auto;">Supprimer</button>
+        <a class="btn btn-outline-secondary" style="width: auto;" href="{% url 'category_manage_list' %}">Annuler</a>
+    </form>
+</div>
+{% endblock %}

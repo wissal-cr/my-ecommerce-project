@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load currency %}
+
+{% block title %}Livraison — SimpliCulinary{% endblock %}
+
+{% block content %}
+<div class="container py-4 sc-checkout">
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <h1>Livraison de commande</h1>
+            <p class="text-secondary small mb-4">Indiquez l’adresse où vous souhaitez recevoir votre commande. Le montant total (produits + livraison) est rappelé à droite.</p>
+            <form method="post" action="">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ form.shipping_address.id_for_label }}">
+                        {{ form.shipping_address.label }} *
+                    </label>
+                    {{ form.shipping_address }}
+                    {% if form.shipping_address.errors %}
+                    <div class="text-danger small">{{ form.shipping_address.errors }}</div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn sc-btn-black" style="width: auto; min-width: 220px;">Valider la commande</button>
+            </form>
+        </div>
+        <div class="col-lg-5">
+            <div class="sc-cart-summary sc-summary-side">
+                <h2 class="summary-title text-secondary mb-3">Résumé de la commande</h2>
+                <div class="row-line">
+                    <span>Sous-total — produits</span>
+                    <span>{{ subtotal|mad }}</span>
+                </div>
+                <div class="row-line">
+                    <span>Livraison</span>
+                    <span>{% if shipping_fee == 0 %}GRATUIT{% else %}{{ shipping_fee|mad }}{% endif %}</span>
+                </div>
+                <div class="row-line total-line">
+                    <span>TOTAL</span>
+                    <span>{{ grand_total|mad }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

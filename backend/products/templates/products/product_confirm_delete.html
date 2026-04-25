@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer le produit{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 480px;">
+    <h1 class="h4 mb-3">Supprimer ce produit ?</h1>
+    <p class="text-secondary">« <strong>{{ object.name }}</strong> » sera définitivement retiré du catalogue.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+        <a class="btn btn-outline-secondary" href="{% url 'product_manage_list' %}">Annuler</a>
+    </form>
+</div>
+{% endblock %}

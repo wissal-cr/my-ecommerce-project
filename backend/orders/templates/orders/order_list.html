@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load currency %}
+
+{% block title %}Mes commandes — SimpliCulinary{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 920px;">
+    <h1 class="h3 mb-4">Mes commandes</h1>
+
+    <div class="list-group border">
+        {% for o in orders %}
+        <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+           href="{% url 'order_confirmation' o.pk %}">
+            <div>
+                <div class="fw-semibold">Commande #{{ o.pk }}</div>
+                <div class="small text-muted">
+                    {{ o.created_at|date:"d/m/Y H:i" }} — Statut : {{ o.status }}
+                </div>
+            </div>
+            <div class="text-end">
+                <div class="fw-bold">{{ o.total|mad }}</div>
+                <div class="small text-muted">{{ o.items.count }} article(s)</div>
+            </div>
+        </a>
+        {% empty %}
+        <div class="p-4 text-center text-secondary">Vous n’avez pas encore de commande.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

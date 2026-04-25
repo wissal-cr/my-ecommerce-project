@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load currency %}
+
+{% block title %}Commande #{{ order.pk }} — SimpliCulinary{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 720px;">
+    <h1 class="sc-page-title text-start">Commande confirmée</h1>
+    <p class="text-secondary mb-4">Merci pour votre achat. Voici le récapitulatif de la commande n° <strong>{{ order.pk }}</strong>.</p>
+
+    <div class="border p-4 mb-4 bg-light">
+        <h2 class="h6 text-uppercase text-secondary mb-2">Adresse de livraison</h2>
+        <p class="mb-0" style="white-space: pre-wrap;">{{ order.shipping_address }}</p>
+    </div>
+
+    <h2 class="h6 text-uppercase text-secondary mb-3">Articles</h2>
+    <ul class="list-group mb-3">
+        {% for line in order.items.all %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div>
+                <strong>{{ line.product.name }}</strong>
+                <span class="text-muted small d-block">× {{ line.quantity }}</span>
+            </div>
+            <span>{{ line.line_total|mad }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="border rounded p-3 bg-light small">
+        <div class="d-flex justify-content-between py-1">
+            <span>Sous-total produits</span>
+            <span>{{ order.products_subtotal|mad }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-1">
+            <span>Livraison</span>
+            <span>{% if order.shipping_fee == 0 %}GRATUIT{% else %}{{ order.shipping_fee|mad }}{% endif %}</span>
+        </div>
+        <div class="d-flex justify-content-between pt-2 mt-2 border-top fw-bold fs-5">
+            <span class="text-uppercase">Total payé</span>
+            <span>{{ order.total|mad }}</span>
+        </div>
+    </div>
+
+    <p class="small text-muted mt-3 mb-0">Statut : {{ order.status }} — enregistrée le {{ order.created_at|date:"d/m/Y H:i" }}</p>
+
+    <a href="{% url 'product_list' %}" class="btn sc-btn-black mt-4" style="width: auto;">Continuer les achats</a>
+</div>
+{% endblock %}

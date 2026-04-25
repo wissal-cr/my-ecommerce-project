@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load currency %}
+
+{% block title %}Votre panier — SimpliCulinary{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="sc-cart-title">Votre panier</h1>
+
+    {% if not items %}
+    <p class="text-secondary">Votre panier est vide.</p>
+    <a href="{% url 'product_list' %}" class="sc-back-link">Continuer les achats</a>
+    {% else %}
+    <div class="row g-4">
+        <div class="col-lg-8">
+            {% for item in items %}
+            <div class="sc-cart-row">
+                <div class="flex-shrink-0">
+                    {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="">
+                    {% else %}
+                    <div class="d-flex align-items-center justify-content-center text-secondary small border bg-light" style="width:100px;height:100px;">—</div>
+                    {% endif %}
+                </div>
+                <div class="flex-grow-1">
+                    <h2 class="h6 mb-1">{{ item.product.name }}</h2>
+                    <p class="mb-1 small text-muted">{{ item.product.price|mad }} <span class="text-uppercase">unitaire</span></p>
+                    <p class="mb-2 small fw-semibold">Ligne : {{ item.line_total|mad }}</p>
+                    <form method="post" action="{% if is_guest %}{% url 'update_item' item.product.pk %}{% else %}{% url 'update_item' item.pk %}{% endif %}" class="d-flex flex-wrap align-items-end gap-2">
+                        {% csrf_token %}
+                        <div>
+                            <label class="form-label small text-uppercase text-secondary mb-0">Quantité</label>
+                            <input type="number" name="quantity" class="form-control form-control-sm" style="width: 5rem;" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}">
+                        </div>
+                        <button type="submit" class="btn sc-btn-outline-sm">Mettre à jour</button>
+                    </form>
+                </div>
+                <div class="flex-shrink-0">
+                    <a class="btn btn-link text-dark p-1"
+                       href="{% if is_guest %}{% url 'delete_item' item.product.pk %}{% else %}{% url 'delete_item' item.pk %}{% endif %}"
+                       title="Supprimer"
+                       aria-label="Supprimer">
+                        <i class="fa-solid fa-trash-can fa-lg"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="col-lg-4">
+            <div class="sc-cart-summary sc-summary-side">
+                <div class="summary-title">Récapitulatif</div>
+                <div class="row-line d-flex justify-content-between py-1 small">
+                    <span>Sous-total produits</span>
+                    <span>{{ subtotal|mad }}</span>
+                </div>
+                <div class="row-line d-flex justify-content-between py-1 small">
+                    <span>Livraison</span>
+                    <span>{% if shipping_fee == 0 %}GRATUIT{% else %}{{ shipping_fee|mad }}{% endif %}</span>
+                </div>
+                <div class="row-line total-line d-flex justify-content-between pt-2 mt-2 border-top">
+                    <span class="fw-bold text-uppercase">Total</span>
+                    <span class="fs-5 fw-bold">{{ grand_total|mad }}</span>
+                </div>
+                {% if user.is_authenticated %}
+                <a href="{% url 'checkout' %}" class="btn sc-btn-black d-block text-center text-decoration-none mt-4">Procéder au paiement</a>
+                {% else %}
+                <a href="{% url 'login' %}?next={% url 'checkout' %}" class="btn sc-btn-black d-block text-center text-decoration-none mt-4">Se connecter pour payer</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

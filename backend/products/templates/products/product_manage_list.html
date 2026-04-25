@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion des produits{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Gestion des produits</h1>
+        <a class="btn sc-btn-black" style="width: auto;" href="{% url 'product_create' %}">Nouveau produit</a>
+    </div>
+    <div class="table-responsive border">
+        <table class="table table-striped mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Prix</th>
+                    <th>Stock</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    <td><a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></td>
+                    <td>{{ p.category|default:"—" }}</td>
+                    <td>{{ p.price }}</td>
+                    <td>{{ p.stock }}</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'product_update' p.pk %}">Modifier</a>
+                        <a class="btn btn-sm btn-outline-danger" href="{% url 'product_delete' p.pk %}">Supprimer</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-secondary py-4">Aucun produit.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="small text-muted mt-3 mb-0">Accès réservé aux comptes marqués « personnel du site » (is_staff) dans l’admin.</p>
+</div>
+{% endblock %}

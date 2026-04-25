@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load currency %}
+
+{% block title %}Supprimer du panier — SimpliCulinary{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 720px;">
+    <h1 class="h4 mb-3">Supprimer un article</h1>
+
+    <div class="alert alert-warning">
+        {% if is_guest %}
+            Confirmer la suppression de <strong>{{ product.name }}</strong> de votre panier ?
+        {% else %}
+            Confirmer la suppression de <strong>{{ item.product.name }}</strong> de votre panier ?
+        {% endif %}
+    </div>
+
+    <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger" style="width:auto;">Supprimer</button>
+        <a href="{% url 'cart_detail' %}" class="btn btn-outline-secondary" style="width:auto;">Annuler</a>
+    </form>
+</div>
+{% endblock %}

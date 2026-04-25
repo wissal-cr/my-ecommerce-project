@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% load currency %}
+
+{% block title %}{{ product.name }} — SimpliCulinary{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <a href="{% url 'product_list' %}" class="sc-back-link">← Retour</a>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-5 text-center text-lg-start">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid border" style="max-height: 420px; object-fit: contain;" alt="{{ product.name }}">
+            {% else %}
+            <div class="border bg-light d-flex align-items-center justify-content-center text-secondary" style="min-height: 320px;">Pas d'image</div>
+            {% endif %}
+        </div>
+        <div class="col-lg-4">
+            <h1 class="sc-detail-title">{{ product.name }}</h1>
+            <p class="text-secondary" style="line-height: 1.7;">{{ product.description }}</p>
+        </div>
+        <div class="col-lg-3">
+            <div class="sc-buy-box">
+                <div class="price-line">{{ product.price|mad }}</div>
+                <p class="mb-2 small text-uppercase text-secondary">Statut</p>
+                <p class="fw-semibold mb-3">
+                    {% if product.stock > 0 %}En stock{% else %}Rupture de stock{% endif %}
+                </p>
+                {% if product.stock > 0 %}
+                <form method="post" action="{% url 'add_to_cart' product.pk %}">
+                    {% csrf_token %}
+                    <label class="form-label small text-uppercase text-secondary">Quantité</label>
+                    <input type="number" name="quantity" class="form-control mb-3" value="1" min="1" max="{{ product.stock }}">
+                    <button type="submit" class="btn sc-btn-black">Ajouter au panier</button>
+                </form>
+                {% else %}
+                <p class="small text-muted">Ce produit n'est pas disponible.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

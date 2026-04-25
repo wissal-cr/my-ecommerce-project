@@ -1,0 +1,216 @@
+/* SimpliCulinary — style proche des maquettes (noir / blanc / MAD) */
+
+:root {
+  --sc-black: #0a0a0a;
+  --sc-gray: #6c757d;
+  --sc-border: #dee2e6;
+}
+
+body.sc-body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--sc-black);
+  background: #fff;
+}
+
+.sc-nav {
+  background: var(--sc-black) !important;
+  padding: 0.75rem 0;
+}
+
+.sc-nav .navbar-brand,
+.sc-nav .nav-link {
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.sc-nav .nav-link:hover {
+  opacity: 0.85;
+}
+
+.sc-nav .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.sc-nav .sc-logout-btn {
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.sc-nav .sc-logout-btn:hover {
+  opacity: 0.85;
+}
+
+.sc-page-title {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 2.5rem 0 2rem;
+  font-size: 1.75rem;
+}
+
+.sc-product-grid .card {
+  border: 1px solid var(--sc-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sc-product-grid .card-img-top {
+  height: 220px;
+  object-fit: contain;
+  background: #fafafa;
+  padding: 0.5rem;
+}
+
+.sc-product-grid .card-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: none;
+  min-height: 2.6rem;
+}
+
+.sc-product-grid .price {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.sc-back-link {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--sc-black);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.sc-back-link:hover {
+  text-decoration: underline;
+}
+
+.sc-detail-title {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.sc-buy-box {
+  border: 1px solid var(--sc-border);
+  padding: 1.5rem;
+  height: fit-content;
+}
+
+.sc-buy-box .price-line {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.sc-btn-black {
+  background: var(--sc-black);
+  color: #fff !important;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  padding: 0.85rem 1.25rem;
+  width: 100%;
+  border-radius: 0;
+}
+
+.sc-btn-black:hover {
+  background: #222;
+  color: #fff !important;
+}
+
+.sc-btn-outline-sm {
+  border: 1px solid var(--sc-black);
+  background: #fff;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0;
+}
+
+.sc-cart-title {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.sc-cart-row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--sc-border);
+}
+
+.sc-cart-row img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  background: #fafafa;
+  border: 1px solid var(--sc-border);
+}
+
+.sc-cart-summary {
+  border: 1px solid var(--sc-border);
+  padding: 1.5rem;
+}
+
+.sc-cart-summary .summary-title {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.sc-checkout h1 {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.sc-checkout label {
+  color: var(--sc-gray);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sc-checkout textarea {
+  border-radius: 0;
+  border: 1px solid var(--sc-border);
+  min-height: 140px;
+  background: #f8f9fa;
+}
+
+.sc-summary-side .row-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  font-size: 0.9rem;
+}
+
+.sc-summary-side .total-line {
+  font-weight: 700;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--sc-border);
+}

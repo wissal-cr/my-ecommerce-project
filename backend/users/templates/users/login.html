@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Connexion — SimpliCulinary{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 520px;">
+    <h1 class="h3 mb-4">Connexion</h1>
+    <form method="post" class="border p-4 bg-light">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn sc-btn-black" style="width:auto;">Se connecter</button>
+        <a class="btn btn-link" href="{% url 'signup' %}">Créer un compte</a>
+    </form>
+</div>
+{% endblock %}
