@@ -1,216 +1,261 @@
-/* SimpliCulinary — style proche des maquettes (noir / blanc / MAD) */
 
+/* =========================
+   VARIABLES
+========================= */
 :root {
-  --sc-black: #0a0a0a;
-  --sc-gray: #6c757d;
-  --sc-border: #dee2e6;
+  --sc-black: #0b0b0d;
+  --sc-black-soft: #1a1b1f;
+
+  --sc-white: #ffffff;
+  --sc-off-white: #f7f7f9;
+
+  --sc-gray: #6b7280;
+  --sc-light-gray: #e5e7eb;
+
+  --sc-accent: #c8a96a;
+  --sc-accent-dark: #a88b4f;
+
+  --sc-green: #22c55e;
+  --sc-green-dark: #16a34a;
+
+  --sc-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  --sc-shadow-hover: 0 20px 50px rgba(0,0,0,0.18);
+
+  --sc-radius: 16px;
+  --sc-transition: all 0.3s ease;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+html {
+  scroll-behavior: smooth;
 }
 
 body.sc-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--sc-white);
   color: var(--sc-black);
-  background: #fff;
+  line-height: 1.6;
 }
 
+/* =========================
+   NAVBAR
+========================= */
 .sc-nav {
-  background: var(--sc-black) !important;
-  padding: 0.75rem 0;
+  background: rgba(11,11,13,0.95) !important;
+  backdrop-filter: blur(12px);
+  padding: 0.9rem 0;
 }
 
 .sc-nav .navbar-brand,
 .sc-nav .nav-link {
-  color: #fff !important;
+  color: white !important;
   font-weight: 600;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.85rem;
 }
 
-.sc-nav .nav-link:hover {
-  opacity: 0.85;
-}
+/* =========================
+   HERO HOME
+========================= */
+.hero-section {
+  height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-.sc-nav .navbar-toggler-icon {
-  filter: invert(1);
-}
-
-.sc-nav .sc-logout-btn {
-  color: #fff !important;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.sc-nav .sc-logout-btn:hover {
-  opacity: 0.85;
-}
-
-.sc-page-title {
+  position: relative;
   text-align: center;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 2.5rem 0 2rem;
-  font-size: 1.75rem;
+  color: white;
+
+  background: url("https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1600&q=80")
+  center/cover no-repeat;
 }
 
-.sc-product-grid .card {
-  border: 1px solid var(--sc-border);
-  border-radius: 0;
-  box-shadow: none;
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
 }
 
-.sc-product-grid .card-img-top {
-  height: 220px;
-  object-fit: contain;
-  background: #fafafa;
-  padding: 0.5rem;
+.hero-section > * {
+  position: relative;
+  z-index: 2;
 }
 
-.sc-product-grid .card-title {
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-transform: none;
-  min-height: 2.6rem;
-}
-
-.sc-product-grid .price {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.sc-back-link {
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  color: var(--sc-black);
-  text-decoration: none;
-  display: inline-block;
-  margin-bottom: 1.5rem;
-}
-
-.sc-back-link:hover {
-  text-decoration: underline;
-}
-
-.sc-detail-title {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 1.35rem;
-  margin-bottom: 1rem;
-}
-
-.sc-buy-box {
-  border: 1px solid var(--sc-border);
-  padding: 1.5rem;
-  height: fit-content;
-}
-
-.sc-buy-box .price-line {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
+/* =========================
+   BUTTONS
+========================= */
 .sc-btn-black {
-  background: var(--sc-black);
-  color: #fff !important;
-  border: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, var(--sc-black), var(--sc-black-soft));
+  color: white !important;
+  border-radius: var(--sc-radius);
+  padding: 0.9rem 1.6rem;
   font-weight: 600;
-  padding: 0.85rem 1.25rem;
-  width: 100%;
-  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: var(--sc-transition);
 }
 
 .sc-btn-black:hover {
-  background: #222;
-  color: #fff !important;
+  transform: translateY(-4px);
+  box-shadow: var(--sc-shadow-hover);
 }
 
-.sc-btn-outline-sm {
-  border: 1px solid var(--sc-black);
-  background: #fff;
-  text-transform: uppercase;
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
-  padding: 0.35rem 0.75rem;
-  border-radius: 0;
+/* bouton contact */
+.sc-btn-contact {
+  background: transparent;
+  border: 2px solid white;
+  color: white !important;
+  border-radius: var(--sc-radius);
+  padding: 0.9rem 1.6rem;
+  font-weight: 600;
+  transition: var(--sc-transition);
 }
 
-.sc-cart-title {
+.sc-btn-contact:hover {
+  background: white;
+  color: var(--sc-black) !important;
+}
+
+/* 🟢 BOUTON ENVOYER PRO */
+.sc-btn-send {
+  background: linear-gradient(135deg, var(--sc-green-dark), var(--sc-green));
+  color: white !important;
+  border-radius: var(--sc-radius);
+  padding: 1rem;
   font-weight: 700;
+  text-transform: uppercase;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 1.5rem;
-  margin-bottom: 2rem;
+  border: none;
+  transition: var(--sc-transition);
+  box-shadow: 0 10px 25px rgba(34,197,94,0.25);
 }
 
-.sc-cart-row {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--sc-border);
+.sc-btn-send:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(34,197,94,0.35);
 }
 
-.sc-cart-row img {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  background: #fafafa;
-  border: 1px solid var(--sc-border);
+.sc-btn-send:active {
+  transform: scale(0.98);
 }
 
-.sc-cart-summary {
-  border: 1px solid var(--sc-border);
-  padding: 1.5rem;
+.sc-btn-send:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(34,197,94,0.25);
 }
 
-.sc-cart-summary .summary-title {
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
+/* =========================
+   FEATURES
+========================= */
+.feature-card {
+  background: white;
+  border: 1px solid var(--sc-light-gray);
+  border-radius: var(--sc-radius);
+  padding: 2rem;
+  box-shadow: var(--sc-shadow);
+  transition: var(--sc-transition);
 }
 
-.sc-checkout h1 {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 1.35rem;
-  margin-bottom: 1.5rem;
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--sc-shadow-hover);
+  border-color: var(--sc-accent);
 }
 
-.sc-checkout label {
-  color: var(--sc-gray);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+/* =========================
+   PRODUCTS
+========================= */
+.sc-product-grid .card {
+  border: none;
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  box-shadow: var(--sc-shadow);
+  transition: var(--sc-transition);
 }
 
-.sc-checkout textarea {
-  border-radius: 0;
-  border: 1px solid var(--sc-border);
-  min-height: 140px;
-  background: #f8f9fa;
+.sc-product-grid .card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--sc-shadow-hover);
 }
 
-.sc-summary-side .row-line {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.35rem 0;
-  font-size: 0.9rem;
+/* =========================
+   CTA
+========================= */
+.cta-section {
+  background: linear-gradient(135deg, var(--sc-black), var(--sc-black-soft));
+  color: white;
 }
 
-.sc-summary-side .total-line {
-  font-weight: 700;
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--sc-border);
+/* =========================
+   CONTACT HERO
+========================= */
+.contact-hero {
+  height: 45vh;
+  min-height: 340px;
+  position: relative;
+  text-align: center;
+  color: white;
+
+  background: url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80")
+  center/cover no-repeat;
+}
+
+.contact-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.contact-hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   CONTACT CARD
+========================= */
+.contact-card {
+  background: white;
+  border-radius: 18px;
+  padding: 2.2rem;
+  border: 1px solid #eee;
+  box-shadow: var(--sc-shadow);
+  transition: var(--sc-transition);
+}
+
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sc-shadow-hover);
+}
+
+/* =========================
+   INPUTS
+========================= */
+.sc-input {
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  transition: var(--sc-transition);
+}
+
+.sc-input:focus {
+  border-color: var(--sc-accent);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(200,169,106,0.15);
+  outline: none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background: var(--sc-black);
+  color: white;
+  text-align: center;
+  padding: 2rem 0;
 }

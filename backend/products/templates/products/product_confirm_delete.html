@@ -3,13 +3,131 @@
 {% block title %}Supprimer le produit{% endblock %}
 
 {% block content %}
-<div class="container py-4" style="max-width: 480px;">
-    <h1 class="h4 mb-3">Supprimer ce produit ?</h1>
-    <p class="text-secondary">« <strong>{{ object.name }}</strong> » sera définitivement retiré du catalogue.</p>
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
-        <a class="btn btn-outline-secondary" href="{% url 'product_manage_list' %}">Annuler</a>
-    </form>
+
+<style>
+/* =========================
+   DELETE PRODUCT PREMIUM
+========================= */
+
+.delete-wrapper {
+    max-width: 520px;
+    margin: auto;
+}
+
+.delete-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 2.5rem;
+    border: 1px solid #eee;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.delete-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+}
+
+.delete-title {
+    font-weight: 800;
+    color: #dc2626;
+    margin-bottom: 1rem;
+}
+
+.delete-text {
+    color: #6b7280;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.product-name {
+    color: #111;
+    font-weight: 700;
+}
+
+/* BUTTONS */
+.btn-delete {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: white !important;
+    border-radius: 12px;
+    padding: 0.75rem 1.4rem;
+    font-weight: 700;
+    border: none;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px rgba(220,38,38,0.25);
+}
+
+.btn-delete:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(220,38,38,0.35);
+}
+
+.btn-cancel {
+    border-radius: 12px;
+    padding: 0.75rem 1.4rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #111;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #f3f4f6;
+}
+
+/* ACTIONS */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+</style>
+
+
+<div class="container py-5 delete-wrapper">
+
+    <div class="delete-card">
+
+        <!-- TITLE -->
+        <h1 class="delete-title h4">
+            ⚠️ Supprimer le produit
+        </h1>
+
+        <!-- TEXT -->
+        <p class="delete-text">
+            Le produit
+            <span class="product-name">"{{ object.name }}"</span>
+            sera définitivement supprimé du catalogue.
+        </p>
+
+        <p class="text-muted small mb-4">
+            Cette action est irréversible.
+        </p>
+
+        <!-- FORM -->
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="actions">
+
+                <a href="{% url 'product_manage_list' %}" class="btn-cancel">
+                    Annuler
+                </a>
+
+                <button type="submit" class="btn-delete">
+                    🗑 Oui, supprimer
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
 </div>
+
 {% endblock %}

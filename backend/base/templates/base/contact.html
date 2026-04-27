@@ -3,9 +3,103 @@
 {% block title %}Contact — SimpliCulinary{% endblock %}
 
 {% block content %}
-<div class="container py-5" style="max-width: 640px;">
-    <h1 class="sc-page-title text-start">Contact</h1>
-    <p class="text-secondary">Pour toute question sur nos produits ou vos commandes, écrivez-nous à
-        <strong>contact@simpliculinary.ma</strong> ou utilisez le formulaire (à brancher plus tard).</p>
-</div>
+
+<!-- HERO CONTACT -->
+<section class="contact-hero text-white d-flex align-items-center">
+
+    <div class="container text-center">
+
+        <h1 class="display-3 fw-bold mb-3">
+            Contactez-nous
+        </h1>
+
+        <p class="lead mx-auto" style="max-width: 750px;">
+            Une question sur nos lunettes, votre commande ou un conseil style ?
+            Notre équipe vous répond sous 24h maximum.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION CONTACT -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Nous sommes là pour vous aider</h2>
+        <p class="text-muted">Support rapide • Réponse sous 24h • Service premium</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- INFO -->
+        <div class="col-md-4">
+
+            <div class="contact-card h-100">
+
+                <h5 class="fw-bold mb-3">📩 Contact direct</h5>
+
+                <p class="text-muted mb-3">
+                    Email :<br>
+                    <strong>contact@simpliculinary.ma</strong>
+                </p>
+
+                <p class="text-muted mb-3">
+                    Téléphone :<br>
+                    <strong>+212 6 00 00 00 00</strong>
+                </p>
+
+                <p class="text-muted mb-0">
+                    Disponible du lundi au samedi.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="col-md-8">
+
+            <div class="contact-card">
+
+                <h5 class="fw-bold mb-4">💬 Envoyer un message</h5>
+
+                <form>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <input type="text" class="form-control sc-input" placeholder="Votre nom">
+                        </div>
+
+                        <div class="col-md-6">
+                            <input type="email" class="form-control sc-input" placeholder="Votre email">
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3">
+                        <input type="text" class="form-control sc-input" placeholder="Sujet">
+                    </div>
+
+                    <div class="mt-3">
+                        <textarea class="form-control sc-input" rows="6" placeholder="Votre message"></textarea>
+                    </div>
+
+                    <!-- 🔥 BOUTON VERT PLUS VISIBLE -->
+                    <button type="submit" class="btn sc-btn-send w-100 mt-4">
+                        🚀 Envoyer le message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

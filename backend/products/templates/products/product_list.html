@@ -5,30 +5,155 @@
 {% block title %}Nos produits — SimpliCulinary{% endblock %}
 
 {% block content %}
-<div class="container py-4 sc-product-grid">
-    <h1 class="sc-page-title">Nos produits</h1>
 
+<style>
+/* =========================
+   PRODUCTS PAGE PREMIUM
+========================= */
+
+.products-wrapper {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.sc-page-title {
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+/* CARD */
+.product-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+.product-img {
+    height: 230px;
+    width: 100%;
+    object-fit: cover;
+    background: #f3f4f6;
+    transition: 0.4s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.05);
+}
+
+/* BODY */
+.product-body {
+    padding: 1rem 1rem 0.5rem;
+}
+
+.product-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: #111;
+}
+
+/* PRICE */
+.price {
+    font-weight: 700;
+    color: #16a34a;
+    font-size: 1rem;
+}
+
+/* FOOTER LINK */
+.product-link {
+    display: block;
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #111;
+    text-decoration: none;
+    border-top: 1px solid #eee;
+    transition: 0.3s ease;
+}
+
+.product-link:hover {
+    background: #f9fafb;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #6b7280;
+}
+
+</style>
+
+
+<div class="container py-5 products-wrapper">
+
+    <!-- TITLE -->
+    <h1 class="sc-page-title">
+        🛍️ Nos produits
+    </h1>
+
+    <!-- GRID -->
     <div class="row g-4 justify-content-center">
+
         {% for product in products %}
+
         <div class="col-6 col-md-4 col-lg-3">
-            <div class="card h-100 position-relative">
+
+            <div class="product-card">
+
+                <!-- IMAGE -->
                 {% if product.image %}
-                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                    <img src="{{ product.image.url }}" class="product-img" alt="{{ product.name }}">
                 {% else %}
-                <div class="card-img-top d-flex align-items-center justify-content-center text-secondary small">Pas d'image</div>
+                    <div class="product-img d-flex align-items-center justify-content-center text-muted">
+                        Pas d'image
+                    </div>
                 {% endif %}
-                <div class="card-body d-flex flex-column">
-                    <h2 class="card-title h6">{{ product.name }}</h2>
-                    <p class="price mt-auto mb-0">{{ product.price|mad }}</p>
+
+                <!-- BODY -->
+                <div class="product-body">
+
+                    <div class="product-title">
+                        {{ product.name }}
+                    </div>
+
+                    <div class="price">
+                        {{ product.price|mad }}
+                    </div>
+
                 </div>
-                <div class="card-footer bg-white border-0 pt-0">
-                    <a href="{% url 'product_detail' product.pk %}" class="stretched-link text-decoration-none text-dark small text-uppercase">Voir le détail</a>
-                </div>
+
+                <!-- LINK -->
+                <a href="{% url 'product_detail' product.pk %}" class="product-link">
+                    Voir le produit →
+                </a>
+
             </div>
+
         </div>
+
         {% empty %}
-        <p class="text-center text-secondary">Aucun produit pour le moment.</p>
+
+        <div class="empty-state">
+            😕 Aucun produit pour le moment
+        </div>
+
         {% endfor %}
+
     </div>
+
 </div>
+
 {% endblock %}

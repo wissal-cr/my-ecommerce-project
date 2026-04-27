@@ -5,40 +5,233 @@
 {% block title %}{{ product.name }} — SimpliCulinary{% endblock %}
 
 {% block content %}
-<div class="container py-4">
-    <a href="{% url 'product_list' %}" class="sc-back-link">← Retour</a>
 
-    <div class="row g-4 align-items-start">
-        <div class="col-lg-5 text-center text-lg-start">
+<style>
+
+/* =========================
+   PRODUCT DETAIL PREMIUM
+========================= */
+
+.product-wrapper {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* 🔙 BACK BUTTON */
+.sc-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-bottom: 1.8rem;
+
+    padding: 0.6rem 1rem;
+
+    border-radius: 12px;
+
+    background: #f3f4f6;
+    color: #111;
+
+    font-weight: 600;
+    font-size: 0.9rem;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.sc-back-btn:hover {
+    background: #e5e7eb;
+    transform: translateX(-4px);
+}
+
+.sc-back-btn:active {
+    transform: scale(0.98);
+}
+
+/* IMAGE */
+.product-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    background: #f9fafb;
+    border-radius: 16px;
+    padding: 1rem;
+    border: 1px solid #eee;
+}
+
+/* TITLE */
+.product-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+/* DESCRIPTION */
+.product-description {
+    color: #6b7280;
+    line-height: 1.7;
+}
+
+/* BUY BOX */
+.buy-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: 1.8rem;
+    border: 1px solid #eee;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* PRICE */
+.price {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #16a34a;
+    margin-bottom: 1rem;
+}
+
+/* STOCK */
+.stock {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.in-stock {
+    color: #16a34a;
+}
+
+.out-stock {
+    color: #dc2626;
+}
+
+/* INPUT */
+.quantity-input {
+    border-radius: 12px;
+    padding: 0.7rem;
+    border: 1px solid #d1d5db;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+/* BUTTON */
+.btn-cart {
+    width: 100%;
+    background: linear-gradient(135deg, #111, #333);
+    color: white !important;
+    border-radius: 12px;
+    padding: 0.9rem;
+    font-weight: 700;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.btn-cart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.btn-cart:active {
+    transform: scale(0.98);
+}
+
+/* GRID */
+.product-grid {
+    margin-top: 1rem;
+}
+
+</style>
+
+
+<div class="container py-5 product-wrapper">
+
+    <!-- 🔙 BACK BUTTON -->
+    <a href="{% url 'product_list' %}" class="sc-back-btn">
+        ← Retour aux produits
+    </a>
+
+    <div class="row g-5 product-grid">
+
+        <!-- IMAGE -->
+        <div class="col-lg-6">
+
             {% if product.image %}
-            <img src="{{ product.image.url }}" class="img-fluid border" style="max-height: 420px; object-fit: contain;" alt="{{ product.name }}">
+                <img src="{{ product.image.url }}" class="product-image" alt="{{ product.name }}">
             {% else %}
-            <div class="border bg-light d-flex align-items-center justify-content-center text-secondary" style="min-height: 320px;">Pas d'image</div>
+                <div class="product-image d-flex align-items-center justify-content-center text-muted">
+                    Pas d'image
+                </div>
             {% endif %}
+
         </div>
-        <div class="col-lg-4">
-            <h1 class="sc-detail-title">{{ product.name }}</h1>
-            <p class="text-secondary" style="line-height: 1.7;">{{ product.description }}</p>
-        </div>
+
+        <!-- INFO -->
         <div class="col-lg-3">
-            <div class="sc-buy-box">
-                <div class="price-line">{{ product.price|mad }}</div>
-                <p class="mb-2 small text-uppercase text-secondary">Statut</p>
-                <p class="fw-semibold mb-3">
-                    {% if product.stock > 0 %}En stock{% else %}Rupture de stock{% endif %}
-                </p>
+
+            <h1 class="product-title">
+                {{ product.name }}
+            </h1>
+
+            <p class="product-description">
+                {{ product.description }}
+            </p>
+
+        </div>
+
+        <!-- BUY BOX -->
+        <div class="col-lg-3">
+
+            <div class="buy-box">
+
+                <!-- PRICE -->
+                <div class="price">
+                    {{ product.price|mad }}
+                </div>
+
+                <!-- STOCK -->
+                <div class="stock">
+                    {% if product.stock > 0 %}
+                        <span class="in-stock">✔ En stock</span>
+                    {% else %}
+                        <span class="out-stock">✖ Rupture de stock</span>
+                    {% endif %}
+                </div>
+
                 {% if product.stock > 0 %}
+
                 <form method="post" action="{% url 'add_to_cart' product.pk %}">
                     {% csrf_token %}
-                    <label class="form-label small text-uppercase text-secondary">Quantité</label>
-                    <input type="number" name="quantity" class="form-control mb-3" value="1" min="1" max="{{ product.stock }}">
-                    <button type="submit" class="btn sc-btn-black">Ajouter au panier</button>
+
+                    <label class="form-label small text-uppercase text-secondary">
+                        Quantité
+                    </label>
+
+                    <input type="number"
+                           name="quantity"
+                           class="form-control quantity-input"
+                           value="1"
+                           min="1"
+                           max="{{ product.stock }}">
+
+                    <button type="submit" class="btn-cart">
+                        🛒 Ajouter au panier
+                    </button>
+
                 </form>
+
                 {% else %}
-                <p class="small text-muted">Ce produit n'est pas disponible.</p>
+
+                <p class="text-muted small">
+                    Ce produit n’est pas disponible actuellement.
+                </p>
+
                 {% endif %}
+
             </div>
+
         </div>
+
     </div>
+
 </div>
+
 {% endblock %}

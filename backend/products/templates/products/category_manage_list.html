@@ -3,40 +3,204 @@
 {% block title %}Gestion des catégories{% endblock %}
 
 {% block content %}
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0">Gestion des catégories</h1>
-        <a class="btn sc-btn-black" style="width: auto;" href="{% url 'category_create' %}">Nouvelle catégorie</a>
+
+<style>
+/* =========================
+   ADMIN TABLE PREMIUM
+========================= */
+
+.admin-wrapper {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.admin-title {
+    font-weight: 800;
+}
+
+.btn-primary-custom {
+    background: linear-gradient(135deg, #111, #333);
+    color: white !important;
+    border-radius: 12px;
+    padding: 0.7rem 1.2rem;
+    font-weight: 700;
+    transition: 0.3s ease;
+    border: none;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* TABLE CARD */
+.table-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+/* TABLE */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background: #f9fafb;
+}
+
+.table th {
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #374151;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* ROW HOVER */
+.table tbody tr {
+    transition: 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background: #f3f4f6;
+}
+
+/* ACTION BUTTONS */
+.btn-edit {
+    border-radius: 10px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.85rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    transition: 0.3s ease;
+}
+
+.btn-edit:hover {
+    background: #f3f4f6;
+}
+
+.btn-delete {
+    border-radius: 10px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.85rem;
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: white !important;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(220,38,38,0.25);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 2.5rem;
+    color: #6b7280;
+}
+
+</style>
+
+
+<div class="container py-5 admin-wrapper">
+
+    <!-- HEADER -->
+    <div class="admin-header">
+
+        <h1 class="admin-title h3">
+            🗂 Gestion des catégories
+        </h1>
+
+        <a href="{% url 'category_create' %}" class="btn-primary-custom">
+            ➕ Nouvelle catégorie
+        </a>
+
     </div>
 
-    <div class="table-responsive border">
-        <table class="table table-striped mb-0 align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>Nom</th>
-                    <th>Slug</th>
-                    <th class="text-end">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for c in categories %}
-                <tr>
-                    <td>{{ c.name }}</td>
-                    <td class="text-muted">{{ c.slug }}</td>
-                    <td class="text-end text-nowrap">
-                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'category_update' c.pk %}">Modifier</a>
-                        <a class="btn btn-sm btn-outline-danger" href="{% url 'category_delete' c.pk %}">Supprimer</a>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr><td colspan="3" class="text-center text-secondary py-4">Aucune catégorie.</td></tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <!-- TABLE -->
+    <div class="table-card">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Slug</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for c in categories %}
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ c.name }}
+                        </td>
+
+                        <td class="text-muted">
+                            {{ c.slug }}
+                        </td>
+
+                        <td class="text-end">
+
+                            <a href="{% url 'category_update' c.pk %}" class="btn-edit">
+                                Modifier
+                            </a>
+
+                            <a href="{% url 'category_delete' c.pk %}" class="btn-delete">
+                                Supprimer
+                            </a>
+
+                        </td>
+
+                    </tr>
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="3">
+                            <div class="empty-state">
+                                📭 Aucune catégorie trouvée
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
     </div>
 
-    <div class="d-flex gap-2 mt-3">
-        <a class="btn btn-outline-secondary" style="width: auto;" href="{% url 'product_manage_list' %}">Retour produits</a>
+    <!-- FOOTER ACTION -->
+    <div class="mt-3">
+        <a class="btn btn-outline-secondary" href="{% url 'product_manage_list' %}">
+            ← Retour produits
+        </a>
     </div>
+
 </div>
+
 {% endblock %}

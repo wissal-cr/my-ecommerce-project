@@ -3,9 +3,98 @@
 {% block title %}Accueil — SimpliCulinary{% endblock %}
 
 {% block content %}
-<div class="container py-5 text-center">
-    <h1 class="sc-page-title mb-4">Bienvenue chez SimpliCulinary</h1>
-    <p class="lead text-secondary mb-4">Équipement et accessoires pour une cuisine précise.</p>
-    <a class="btn sc-btn-black d-inline-block px-5" style="width: auto;" href="{% url 'product_list' %}">Voir nos produits</a>
-</div>
+
+<!-- HERO -->
+<section class="hero-section text-white d-flex align-items-center">
+
+    <div class="container text-center">
+
+        <h1 class="display-2 fw-bold mb-3">
+            Des lunettes qui définissent votre style
+        </h1>
+
+        <p class="lead mb-4 mx-auto" style="max-width: 750px;">
+            Découvrez une collection moderne de lunettes élégantes, confortables et accessibles.
+            Une expérience shopping pensée pour sublimer votre style.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+            <a class="btn sc-btn-primary btn-lg px-5" href="{% url 'product_list' %}">
+                🛍️ Découvrir la collection
+            </a>
+
+            <a class="btn sc-btn-outline btn-lg px-5" href="{% url 'contact' %}">
+                📩 Nous contacter
+            </a>
+
+        </div>
+
+        <div class="mt-4 small opacity-75">
+            Livraison rapide • Paiement sécurisé • Retour facile
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Pourquoi nous choisir ?</h2>
+        <p class="text-muted">Une expérience e-commerce simple, rapide et fiable</p>
+    </div>
+
+    <div class="row g-4 text-center">
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="fa-solid fa-glasses fa-2x mb-3"></i>
+                <h5 class="fw-bold">Design moderne</h5>
+                <p class="text-muted">Des lunettes tendance adaptées à tous les styles.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="fa-solid fa-truck-fast fa-2x mb-3"></i>
+                <h5 class="fw-bold">Livraison rapide</h5>
+                <p class="text-muted">Expédition rapide partout avec suivi en temps réel.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="fa-solid fa-shield-halved fa-2x mb-3"></i>
+                <h5 class="fw-bold">Qualité garantie</h5>
+                <p class="text-muted">Produits testés et confortables pour un usage quotidien.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section text-center text-white py-5">
+
+    <div class="container">
+
+        <h2 class="fw-bold mb-3">Prêt à changer de style ?</h2>
+
+        <p class="mb-4">
+            Explorez notre boutique et trouvez la paire parfaite pour vous.
+        </p>
+
+        <a class="btn btn-light btn-lg px-5" href="{% url 'product_list' %}">
+            Voir la collection
+        </a>
+
+    </div>
+
+</section>
+
 {% endblock %}
